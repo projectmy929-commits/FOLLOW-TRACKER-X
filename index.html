@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Private Instagram followers and following analyzer. Your export stays on your device.">
+  <title>FOLLOW TRACKER X</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F<span>X</span></span><span>FOLLOW TRACKER <b>X</b><small>INSTAGRAM CONNECTION ANALYZER</small></span></a>
+    <div class="top-actions"><span class="privacy"><i></i> PRIVATE MODE</span><button class="btn btn-outline" id="resetBtn">Reset</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR SOCIAL CIRCLE, DECODED</div>
+      <h1>Know who follows.<br><em>Know who doesn't.</em></h1>
+      <p>Analyze your Instagram connections with a private, on-device report. No password. No login. No account access.</p>
+    </section>
+
+    <section class="upload-panel" id="uploadPanel">
+      <div class="upload-icon">⇧</div>
+      <div class="upload-copy"><h2>Import your Instagram data</h2><p>Choose your Instagram followers and following JSON files. You can select multiple followers files.</p></div>
+      <label class="file-button" for="fileInput">Choose JSON files <span>↗</span></label>
+      <input id="fileInput" type="file" accept=".json,application/json" multiple hidden>
+      <div class="upload-foot"><span>◎ Files stay on this device</span><span>Supports Instagram JSON export</span></div>
+      <div class="file-status" id="fileStatus" aria-live="polite">No files selected yet</div>
+    </section>
+
+    <section class="howto">
+      <div class="howto-title"><span class="step">01</span><div><b>Get your Instagram export</b><small>Instagram → Accounts Center → Your information and permissions → Download your information.</small></div></div>
+      <div class="howto-title"><span class="step">02</span><div><b>Select JSON format</b><small>Choose some of your information → Connections → Followers and following → JSON.</small></div></div>
+      <div class="howto-title"><span class="step">03</span><div><b>Upload the files here</b><small>Select followers_1.json (and any followers_2.json files) plus following.json.</small></div></div>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <div class="section-heading"><div><div class="eyebrow">OVERVIEW</div><h2>Your connection map</h2></div><button class="btn btn-outline" id="saveSnapshotBtn">Save snapshot</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">◎</span><small>FOLLOWERS</small><strong id="followersCount">0</strong><span class="stat-note">People following you</span></article>
+        <article class="stat-card"><span class="stat-icon">↗</span><small>FOLLOWING</small><strong id="followingCount">0</strong><span class="stat-note">People you follow</span></article>
+        <article class="stat-card accent-card"><span class="stat-icon">✦</span><small>MUTUAL</small><strong id="mutualCount">0</strong><span class="stat-note">You follow each other</span></article>
+        <article class="stat-card"><span class="stat-icon">↙</span><small>FOLLOW BACK NEEDED</small><strong id="notBackCount">0</strong><span class="stat-note">You follow them, they don't follow you</span></article>
+      </div>
+
+      <div class="insight-row">
+        <div class="insight-card"><div class="insight-label">YOU DON'T FOLLOW BACK</div><strong id="dontFollowCount">0</strong><p>They follow you, but you don't follow them.</p></div>
+        <div class="insight-card"><div class="insight-label">MUTUAL RATE</div><strong id="mutualRate">0%</strong><p>Share of your following that follows you back.</p></div>
+        <div class="insight-card"><div class="insight-label">FOLLOWING DIFFERENCE</div><strong id="differenceCount">0</strong><p>Following minus followers.</p></div>
+      </div>
+
+      <div class="list-panel">
+        <div class="list-head"><div><div class="eyebrow">DETAILED REPORT</div><h2>People & connections</h2></div><button class="btn btn-blue" id="exportBtn">Export current list ↓</button></div>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="notBack">Not following back <b id="tabNotBack">0</b></button>
+          <button class="tab" data-tab="mutual">Mutual <b id="tabMutual">0</b></button>
+          <button class="tab" data-tab="dontFollow">You don't follow back <b id="tabDontFollow">0</b></button>
+          <button class="tab" data-tab="followers">All followers <b id="tabFollowers">0</b></button>
+          <button class="tab" data-tab="following">All following <b id="tabFollowing">0</b></button>
+          <button class="tab" data-tab="unfollowed">Newly unfollowed* <b id="tabUnfollowed">0</b></button>
+        </div>
+        <div class="list-tools"><label class="search"><span>⌕</span><input id="searchInput" placeholder="Search username..." autocomplete="off"></label><span id="listCount">0 accounts</span></div>
+        <div class="user-list" id="userList"><div class="empty-state">Import your Instagram JSON files to see your report.</div></div>
+        <p class="footnote">*Newly unfollowed is available after you save a snapshot and compare a later export. It cannot be reconstructed from one export.</p>
+      </div>
+    </section>
+
+    <section class="privacy-note"><span>◆</span><div><b>Your data stays yours.</b><p>This website processes the files locally in your browser. It does not ask for your Instagram password, connect to Instagram, or upload your follower list to a server.</p></div></section>
+    <footer>FOLLOW TRACKER X <span>BUILT FOR YOUR PRIVACY</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
